@@ -1,0 +1,86 @@
+useState
+
+useState built-in React hook ដែលអនុញ្ញាតឱ្យអ្នកគ្រប់គ្រង value តាមរយះ state។ វាផ្តល់អោយយើងរក្សារទុកតម្លៃដែល User បានផ្ដល់អោយ នឹង អាច update បានជាទំរង់ Dynamically។
+
+syntax:
+
+import React,{useState} from 'react'
+
+const [state, setState] = useState(initialValue);
+
+state: The current state value.
+setState: A function used to update the state.
+initialValue: The initial value of the state.
+
+
+Initial Value: The initialValue can be any data type (e.g., string, number, array, object).
+State Updates: Calling setState triggers a re-render of the component.
+State Merging: Unlike class components, useState does not automatically merge state updates when dealing with objects or arrays. You need to handle merging manually using the spread operator.
+
+------------------------------------------------------
+Example: Counter
+import React, { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0); // Initialize state with 0
+
+  return (
+    <div>
+      <p>Current Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increase</button>
+      <button onClick={() => setCount(count - 1)}>Decrease</button>
+    </div>
+  );
+}
+
+export default Counter;
+------------------------------------------------------
+Managing Complex State (Objects/Arrays)
+Example: Updating an Object
+
+
+function UserProfile() {
+  const [user, setUser] = useState({ name: "John", age: 25 });
+
+  const updateName = () => {
+    setUser((prevUser) => ({ ...prevUser, name: "Jane" }));
+  };
+
+  return (
+    <div>
+      <p>Name: {user.name}</p>
+      <p>Age: {user.age}</p>
+      <button onClick={updateName}>Update Name</button>
+    </div>
+  );
+}
+------------------------------------------------------
+Example: Updating an Array
+function TodoList() {
+  const [tasks, setTasks] = useState(["Task 1", "Task 2"]);
+
+  const addTask = () => {
+    setTasks([...tasks, `Task ${tasks.length + 1}`]);
+  };
+
+  return (
+    <div>
+      <ul>
+        {tasks.map((task, index) => (
+          <li key={index}>{task}</li>
+        ))}
+      </ul>
+      <button onClick={addTask}>Add Task</button>
+    </div>
+  );
+}
+------------------------------------------------------
+
+When to Use useState
+  - When you need to store and update values that influence how your component renders.
+  - For simple state management in functional components.
+
+Notes
+
+ - Avoid updating state directly (e.g., state = newValue); always use setState.
+ - useState updates are asynchronous, so updates made in quick succession may not immediately reflect the latest value. Use a function callback to ensure updates are applied correctly.

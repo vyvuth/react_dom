@@ -1,0 +1,12 @@
+
+
+	===== AutoType =====
+	    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12?fbclid=IwY2xjawF5869leHRuA2FlbQIxMAABHTS7Cdhw2q754jFUGpJh8mzkx7oj3B38it8n-LatMBSFakE5KeVjsBQHyA_aem_l0qBH2--_W976g1xPYdSWA"></script>
+	<script>
+     		 var typed = new Typed(".auto-type", {
+ 		  strings: ["to my channel", "subscribe", "thank you"],
+        		   typeSpeed: 130,
+        		   backSpeed: 130,
+        		  loop: true,
+      		});
+   	 </script>
